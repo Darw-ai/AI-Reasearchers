@@ -1,0 +1,264 @@
+/**
+ * LinkedIn Acquaintances Tracker - Content Styles
+ */
+
+/* Base indicator container */
+.lat-acquaintance-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+
+/* Badge styles */
+.lat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.lat-badge--acquaintance {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.lat-badge--unknown {
+  background: transparent;
+  color: transparent;
+  padding: 0;
+}
+
+.lat-badge--large {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 20px;
+}
+
+.lat-badge--small {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.lat-badge--inline {
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.lat-icon {
+  font-size: 1.1em;
+}
+
+/* Toggle button */
+.lat-toggle-btn {
+  padding: 4px 12px;
+  border: 1px solid #0a66c2;
+  border-radius: 16px;
+  background: white;
+  color: #0a66c2;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lat-toggle-btn:hover {
+  background: #0a66c2;
+  color: white;
+}
+
+.lat-toggle-btn--large {
+  padding: 8px 20px;
+  font-size: 14px;
+  border-radius: 20px;
+}
+
+/* Profile page indicator */
+.lat-profile-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+}
+
+/* Note input */
+.lat-note-container {
+  flex: 1;
+  min-width: 200px;
+}
+
+.lat-note-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #334155;
+  background: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lat-note-input:focus {
+  outline: none;
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.1);
+}
+
+.lat-note-input::placeholder {
+  color: #94a3b8;
+}
+
+/* Mutual acquaintances panel */
+.lat-mutual-panel,
+.lat-company-panel {
+  margin: 16px 0;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.lat-mutual-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.lat-mutual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lat-mutual-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.lat-mutual-item:hover {
+  background: #e2e8f0;
+  transform: translateX(4px);
+}
+
+.lat-mutual-name {
+  font-weight: 500;
+  color: #0a66c2;
+}
+
+.lat-no-mutual {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  padding: 16px;
+}
+
+.lat-no-mutual small {
+  display: block;
+  margin-top: 8px;
+  color: #94a3b8;
+}
+
+.lat-loading {
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+}
+
+.lat-acquaintance-count {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* Animation for new badges */
+@keyframes lat-badge-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lat-badge--acquaintance {
+  animation: lat-badge-appear 0.3s ease-out;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .lat-profile-indicator {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-color: #334155;
+  }
+
+  .lat-note-input {
+    background: #1e293b;
+    border-color: #475569;
+    color: #e2e8f0;
+  }
+
+  .lat-mutual-panel,
+  .lat-company-panel {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .lat-mutual-title {
+    color: #e2e8f0;
+  }
+
+  .lat-mutual-item {
+    background: #0f172a;
+  }
+
+  .lat-mutual-item:hover {
+    background: #1e293b;
+  }
+
+  .lat-no-mutual {
+    color: #94a3b8;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .lat-profile-indicator {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lat-note-container {
+    width: 100%;
+  }
+}

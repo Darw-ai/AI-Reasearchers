@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Acquaintances Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="header">
+      <h1 class="title">
+        <span class="icon">&#128101;</span>
+        Acquaintances
+      </h1>
+      <span class="count" id="count">0</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="list">List</button>
+      <button class="tab" data-tab="search">Search</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- List Tab -->
+    <div class="tab-content active" id="tab-list">
+      <div class="search-box">
+        <input type="text" id="filter-input" placeholder="Filter acquaintances...">
+      </div>
+      <div class="acquaintance-list" id="acquaintance-list">
+        <p class="empty-state">No acquaintances yet. Visit LinkedIn and mark connections you know in person.</p>
+      </div>
+    </div>
+
+    <!-- Search Tab -->
+    <div class="tab-content" id="tab-search">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search by name...">
+        <button class="btn btn-primary" id="search-btn">Search</button>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="helper-text">Search for acquaintances by name</p>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content" id="tab-settings">
+      <div class="setting-group">
+        <h3>Export Data</h3>
+        <p class="setting-description">Download your acquaintances list as JSON</p>
+        <button class="btn btn-secondary" id="export-btn">
+          <span class="btn-icon">&#128190;</span>
+          Export to JSON
+        </button>
+      </div>
+
+      <div class="setting-group">
+        <h3>Import Data</h3>
+        <p class="setting-description">Import acquaintances from a JSON file</p>
+        <input type="file" id="import-file" accept=".json" hidden>
+        <button class="btn btn-secondary" id="import-btn">
+          <span class="btn-icon">&#128194;</span>
+          Import from JSON
+        </button>
+        <label class="checkbox-label">
+          <input type="checkbox" id="merge-import" checked>
+          Merge with existing data
+        </label>
+      </div>
+
+      <div class="setting-group danger-zone">
+        <h3>Danger Zone</h3>
+        <p class="setting-description">Permanently delete all acquaintance data</p>
+        <button class="btn btn-danger" id="clear-btn">
+          <span class="btn-icon">&#128465;</span>
+          Clear All Data
+        </button>
+      </div>
+
+      <div class="about">
+        <p>LinkedIn Acquaintances Tracker v1.0.0</p>
+        <p class="muted">Track people you know in person among your LinkedIn connections</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
